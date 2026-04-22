@@ -344,14 +344,14 @@ public:
                 // Use domainProvider instead of _configProvider
                 String fieldFormat = "";
                 String formatUse = domainProvider->getValue(section, "format.use");
-                if (formatUse.length() > 0 && formatUse != "[NOT FOUND]") {
+                if (formatUse.length() > 0 && formatUse != CONFIG_VALUE_NOT_FOUND) {
                     // Look up format using the format.use reference (e.g., "espnow.format")
                     // Use original fieldName with prefix for format lookup
                     fieldFormat = domainProvider->getValue(formatUse, fieldName);
                 }
                 
                 // If still not found, try section.format.fieldName directly
-                if (fieldFormat.length() == 0 || fieldFormat == "[NOT FOUND]") {
+                if (fieldFormat.length() == 0 || fieldFormat == CONFIG_VALUE_NOT_FOUND) {
                     String formatSection = section + ".format";
                     fieldFormat = domainProvider->getValue(formatSection, fieldName);
                 }

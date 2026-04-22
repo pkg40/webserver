@@ -60,6 +60,7 @@ public:
             
             // Only handle GET requests
             if (request->method() != HTTP_GET) {
+                request->send(405, "text/plain", "Method not allowed");
                 return;
             }
             
@@ -68,11 +69,12 @@ public:
             // Only handle requests that look like image files
             String lowerPath = path;
             lowerPath.toLowerCase();
-            if (!lowerPath.endsWith(".png") && !lowerPath.endsWith(".jpg") && 
+            if (!lowerPath.endsWith(".png") && !lowerPath.endsWith(".jpg") &&
                 !lowerPath.endsWith(".jpeg") && !lowerPath.endsWith(".ico") &&
                 !lowerPath.endsWith(".gif") && !lowerPath.endsWith(".svg")) {
-                if (verbose) Serial.println("[ImageWebModule] Not an image file, skipping: " + path);
-                return; // Let other handlers deal with it
+                if (verbose) Serial.println("[ImageWebModule] Not an image file: " + path);
+                request->send(404, "text/plain", "Not found");
+                return;
             }
 
             if (verbose) Serial.println("[ImageWebModule] Processing image file: " + path);
